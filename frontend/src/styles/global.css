@@ -33,6 +33,7 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .link { border: none; background: none; color: var(--brand); cursor: pointer; padding: 0; }
 .page-foot { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
 .error-text { color: #b42318; }
+.info-text { color: #1d4ed8; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 35%); display: grid; place-items: center; padding: 20px; z-index: 20; }
 .modal { width: min(560px, 100%); max-height: 90vh; overflow: auto; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 20px 50px rgb(15 23 42 / 20%); }
 .create-field { display: block; margin-bottom: 10px; }
@@ -70,3 +71,30 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+/* 盘点交割单 */
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 18px 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.panel-head h3 { margin: 0 0 4px; font-size: 15px; }
+.duty-bar { margin: 6px 0; }
+.panel-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
+.panel-form select { padding: 7px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; min-width: 180px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-ok { background: #dcfce7; color: #15803d; }
+.badge-pending { background: #fef9c3; color: #a16207; }
+.basis-line { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 4px 16px; margin: 8px 0; font-size: 13px; }
+.basis-line dt { color: var(--muted); font-size: 12px; }
+.basis-line dd { margin: 0; }
+.basis-text { grid-column: 1 / -1; background: #f1f5f9; border-radius: 6px; padding: 8px 10px; }
+.basis-cell { min-width: 260px; }
+.receipt-title { font-size: 13px; margin: 14px 0 6px; color: #334155; }
+.receipt-table { font-size: 12px; }
+.sheet-modal { width: min(860px, 100%); }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.sheet-head h3 { margin: 0 0 4px; }
+.sheet-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.receipt-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: #f8fafc; }
+.re-receipt-form { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+.re-receipt-form h4 { margin: 0 0 8px; font-size: 13px; }
+.muted-text { color: var(--muted); font-size: 12px; }
+.ok-text { color: #15803d; font-weight: 600; }
+.warn-text { color: #b45309; }

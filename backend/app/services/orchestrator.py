@@ -134,17 +134,26 @@ def on_warning_published(warning_id: int) -> dict[str, Any]:
 def check_material_stock(material_name: str, quantity: int) -> dict[str, Any]:
     """检查物资储备站储量是否满足调配需求。
 
-    物资调配消费物资储备数据：计算可用储量总和。
+    可用储量不再直接取账面现存数量，而是逐站读取盘点交割单给出的
+    「完整可用量依据」：盘点未确认时沿用上一份确认依据，未确认差额不拼接。
     """
+    from app.services.stocktake import available_for_approval
+
     available = 0
     stations = []
     for station in store.rows("supply_station"):
         if station.get("status") == "已启用" and material_name and material_name in str(station.get("物资品类", "")):
-            stock = int(station.get("现存数量", 0))
+            info = available_for_approval(
+                supply_station_id=int(station["id"]),
+                station_name=str(station.get("站点名称", "")),
+                material=material_name,
+            )
+            stock = int(info["available_quantity"])
             available += stock
             stations.append({
                 "站点名称": station.get("站点名称"),
                 "现存数量": stock,
+                "依据": info["basis"],
             })
 
     sufficient = available >= quantity

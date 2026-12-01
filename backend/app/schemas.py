@@ -29,3 +29,29 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 值班动作的操作上下文：值班员/班组用于签收归属与交割单留痕。
+    operator: str | None = None
+    crew: str | None = None
+    received_at: str | None = None
+
+
+class StocktakeOpenPayload(BaseModel):
+    supply_station_id: int
+    material: str
+    counted_quantity: int = Field(ge=0)
+    crew: str | None = None
+    operator: str | None = None
+    remark: str | None = None
+
+
+class StocktakeClosePayload(BaseModel):
+    operator: str | None = None
+    crew: str | None = None
+
+
+class ReceiptPayload(BaseModel):
+    material_alloc_id: int
+    crew: str | None = None
+    operator: str | None = None
+    received_at: str | None = None
+    remark: str | None = None
